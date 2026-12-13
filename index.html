@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNKNOWN : AI</title>
+<style>
+body {
+  margin:0;
+  background:linear-gradient(135deg,#100b24,#32164e,#090817);
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  min-height:100vh;
+}
+main {padding:35px 18px;max-width:600px;margin:auto}
+h1 {font-size:38px;color:#f0abfc}
+p {color:#d8c8ed}
+.orb {
+  width:130px;height:130px;border-radius:50%;
+  margin:35px auto;
+  background:radial-gradient(circle,#fff,#e8a8ff,#7543bc,#160b30);
+  box-shadow:0 0 45px #c084fc;
+}
+button {
+  display:block;width:100%;padding:16px;margin:12px 0;
+  border:1px solid #a78bfa;border-radius:14px;
+  background:#24163d;color:white;font-size:17px;
+}
+input {
+  padding:14px;width:85%;border-radius:10px;
+  border:1px solid #a78bfa;background:#160f2a;color:white;
+}
+</style>
+</head>
+<body>
+<main>
+<div class="orb"></div>
+<h1>UNKNOWN : AI</h1>
+<p id="welcome">Enter a world of mystery and magic.</p>
+
+<div id="login">
+<input id="username" placeholder="Your name">
+<button onclick="enter()">ENTER THE UNKNOWN</button>
+</div>
+
+<div id="menu" hidden>
+<h2 id="hello"></h2>
+<button onclick="mystery()">🗝️ Mystery World</button>
+<button onclick="surprise()">✨ Daily Surprise</button>
+<button onclick="createWorld()">🌙 Create Your World</button>
+<button onclick="friend()">🤖 AI Friend</button>
+<button onclick="language()">සිංහල / English</button>
+<p id="result"></p>
+</div>
+</main>
+
+<script>
+let si=false;
+function enter(){
+ let n=document.getElementById('username').value.trim();
+ if(!n)return alert('Enter your name');
+ localStorage.setItem('unknownUser',n);
+ showUser();
+}
+function showUser(){
+ let n=localStorage.getItem('unknownUser');
+ if(n){
+ document.getElementById('login').hidden=true;
+ document.getElementById('menu').hidden=false;
+ document.getElementById('hello').textContent=(si?'ආයුබෝවන් ':'WELCOME ')+n;
+ }
+}
+function mystery(){
+ document.getElementById('result').textContent=si?
+ 'මට යතුරු තියෙනවා. නමුත් දොරවල් අරින්න බැහැ. මම කවුද?':
+ 'I have keys but open no doors. What am I?';
+}
+function surprise(){
+ document.getElementById('result').textContent=si?
+ 'අද ඔබේ අලුත්ම සිහිනය ගැන කෙටි කතාවක් ලියන්න!':
+ 'Your surprise: Imagine a world where anything is possible!';
+}
+function createWorld(){
+ let n=prompt(si?'ඔබේ ලෝකයට නමක් දෙන්න':'Name your world');
+ if(n)document.getElementById('result').textContent=(si?'ඔබේ ලෝකය: ':'Your world: ')+n;
+}
+function friend(){
+ document.getElementById('result').textContent=si?
+ 'ආයුබෝවන්! මම UNKNOWN AI. අද ඔයාගේ අදහස මොකක්ද?':
+ 'Hello! I am UNKNOWN AI. What would you like to imagine today?';
+}
+function language(){
+ si=!si;
+ document.getElementById('welcome').textContent=si?
+ 'අභිරහස් සහ මායාමය ලෝකයකට සාදරයෙන් පිළිගනිමු.':
+ 'Enter a world of mystery and magic.';
+ document.getElementById('hello').textContent=si?
+ 'ආයුබෝවන් '+localStorage.getItem('unknownUser'):
+ 'WELCOME '+localStorage.getItem('unknownUser');
+}
+showUser();
+</script>
+</body>
+</html>
