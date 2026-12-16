@@ -1,110 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d18">
+<meta name="theme-color" content="#090909">
 <title>DULAA OFFICIAL | Photography</title>
 <style>
-:root{--bg:#100d18;--panel:#1d1728;--line:#49365e;--accent:#c084fc;--muted:#c8bdd4}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:28px 16px;text-align:center;background:#191324;border-bottom:1px solid var(--line)}
-h1{margin:0;color:var(--accent);letter-spacing:3px;font-size:clamp(25px,6vw,38px)}
-header p{color:var(--muted);margin:10px 0 18px}
-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--accent)}
-main{max-width:1050px;margin:auto;padding:24px 16px}
-.hero{text-align:center;padding:54px 12px 45px}
-.hero h2{font-size:clamp(27px,6vw,42px);color:#e9d5ff;margin:0 0 14px}
-.hero p{max-width:650px;margin:auto;color:var(--muted);line-height:1.7}
-.section-title{color:#e9d5ff;margin:16px 0 8px}
-.note{color:var(--muted);font-size:14px;line-height:1.6}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:22px 0 42px}
-.photo{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.photo img{display:block;width:100%;height:210px;object-fit:cover;background:#2a2235}
-.info{padding:14px}
-.info h3{margin:0 0 8px}
-.price{color:var(--accent);font-weight:bold;margin:0}
-.panel{margin:28px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
-input{width:100%;max-width:440px;padding:12px;margin:8px 0;background:#100d18;color:white;border:1px solid var(--line);border-radius:8px}
-button{background:#9333ea;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-button:hover{background:#7e22ce}
-.payment-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
-.payment{padding:16px;border:1px solid var(--line);border-radius:12px;background:#171221}
-.payment h3{margin:0 0 8px;color:#e9d5ff}
-.status{font-size:12px;color:#fbbf24;font-weight:bold}
-footer{text-align:center;padding:26px 15px;background:#191324;color:#aaa;margin-top:35px}
-@media(max-width:480px){.hero{padding-top:38px}.panel{padding:17px}}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 15px;background:#111}
+h1{color:#d4af37;letter-spacing:4px;font-size:32px}
+.gold{color:#d4af37}
+nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+button{background:#d4af37;color:black;border:0;padding:11px 20px;border-radius:5px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:65px 15px}
+.hero h2{font-size:30px}
+.gallery{padding:25px;max-width:1100px;margin:auto}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#171717;border:1px solid #725b22;border-radius:9px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover}
+.info{padding:15px}
+.price{color:#d4af37;font-size:20px}
+footer{text-align:center;padding:30px;color:#aaa}
 </style>
 </head>
 <body>
+
 <header>
 <h1>DULAA OFFICIAL</h1>
-<p>Photography • Capturing Beautiful Moments</p>
+<p class="gold">PROFESSIONAL PHOTOGRAPHY</p>
 <nav>
-<a href="#home">Home</a>
-<a href="#gallery">Gallery</a>
-<a href="#upload">Add Photos</a>
-<a href="#payment">Payments</a>
+<a href="#home" id="homeLink">Home</a>
+<a href="#gallery" id="galleryLink">Gallery</a>
+<a href="#about" id="aboutLink">About</a>
+<button onclick="changeLanguage()" id="lang">සිංහල</button>
 </nav>
 </header>
-<main id="home">
-<section class="hero">
-<h2>Discover My Photography</h2>
-<p>Welcome to DULAA OFFICIAL. Explore my photography collection and find a photo you love. New photographs will be added to the gallery.</p>
+
+<section class="hero" id="home">
+<h2 id="welcome">Welcome to DULAA OFFICIAL</h2>
+<p id="intro">Discover and purchase beautiful photographs from Sri Lanka.</p>
+<a href="#gallery"><button id="explore">Explore Photos</button></a>
 </section>
-<section id="gallery">
-<h2 class="section-title">My Photography Gallery</h2>
-<p class="note">Your photo collection will appear here.</p>
-<div class="gallery" id="photos" aria-live="polite"></div>
-</section>
-<section class="panel" id="upload">
-<h2 class="section-title">Preview a Photo</h2>
-<p class="note">Choose a photo to preview it on this device. This preview is temporary: it does not upload the image to the public website or save it for other visitors.</p>
-<input type="file" id="photoFile" accept="image/*" aria-label="Choose a photo">
-<input type="text" id="photoName" placeholder="Photo title" maxlength="60">
-<input type="number" id="photoPrice" placeholder="Price in LKR" min="1" step="1">
-<br><button type="button" id="addPhotoButton">Preview Photo</button>
-</section>
-<section class="panel" id="payment">
-<h2 class="section-title">Payment Methods</h2>
-<p class="note">Both payment options are planned. They are not connected yet, so please do not send money until official payment instructions are added.</p>
-<div class="payment-list">
-<div class="payment"><h3>Bank Transfer</h3><p class="note">Bank transfer details will be added after they are safely arranged with an adult account holder.</p><span class="status">NOT ACTIVE YET</span></div>
-<div class="payment"><h3>Online Payment</h3><p class="note">Secure online checkout will be connected after an eligible merchant account is set up by an adult.</p><span class="status">NOT ACTIVE YET</span></div>
+
+<section class="gallery" id="gallery">
+<h2 class="gold" id="galleryTitle">PHOTO COLLECTION</h2>
+<div class="photos">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Nature">
+<div class="info">
+<h3>Nature Photography</h3>
+<p class="price">$5.00</p>
+<button onclick="buy()" id="buy1">Buy Photo</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="Landscape">
+<div class="info">
+<h3>Landscape Photography</h3>
+<p class="price">$8.00</p>
+<button onclick="buy()" id="buy2">Buy Photo</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700" alt="Sunset">
+<div class="info">
+<h3>Sunset Photography</h3>
+<p class="price">$6.00</p>
+<button onclick="buy()" id="buy3">Buy Photo</button>
+</div>
+</div>
+
 </div>
 </section>
-</main>
+
+<section class="hero" id="about">
+<h2 class="gold">DULAA OFFICIAL</h2>
+<p id="aboutText">Capturing beautiful moments through photography.</p>
+</section>
+
 <footer>
 <p>© 2026 DULAA OFFICIAL</p>
-<p>Photography by DULAA</p>
+<p>Photography | Sri Lanka | Worldwide</p>
 </footer>
+
 <script>
-const fileInput=document.getElementById("photoFile");
-document.getElementById("addPhotoButton").addEventListener("click",()=>{
- const file=fileInput.files[0];
- const name=document.getElementById("photoName").value.trim();
- const price=document.getElementById("photoPrice").value;
- if(!file||!name||!price||Number(price)<=0){alert("Please choose a photo and enter its title and a valid price.");return;}
- if(!file.type.startsWith("image/")){alert("Please choose an image file.");return;}
- const url=URL.createObjectURL(file);
- const card=document.createElement("article");
- card.className="photo";
- const img=document.createElement("img");
- img.src=url;img.alt=name;
- const info=document.createElement("div");info.className="info";
- const title=document.createElement("h3");title.textContent=name;
- const amount=document.createElement("p");amount.className="price";
- amount.textContent="LKR "+Number(price).toLocaleString("en-LK");
- info.append(title,amount);card.append(img,info);
- document.getElementById("photos").prepend(card);
- fileInput.value="";
- document.getElementById("photoName").value="";
- document.getElementById("photoPrice").value="";
-});
+let sinhala=false;
+
+function changeLanguage(){
+sinhala=!sinhala;
+document.getElementById('lang').innerText=sinhala?'English':'සිංහල';
+document.getElementById('homeLink').innerText=sinhala?'මුල් පිටුව':'Home';
+document.getElementById('galleryLink').innerText=sinhala?'ඡායාරූප':'Gallery';
+document.getElementById('aboutLink').innerText=sinhala?'අපි ගැන':'About';
+document.getElementById('welcome').innerText=sinhala?'DULAA OFFICIAL වෙත සාදරයෙන් පිළිගනිමු':'Welcome to DULAA OFFICIAL';
+document.getElementById('intro').innerText=sinhala?'ශ්‍රී ලංකාවේ සුන්දර ඡායාරූප ලෝකයටම':'Discover and purchase beautiful photographs from Sri Lanka.';
+document.getElementById('explore').innerText=sinhala?'ඡායාරූප බලන්න':'Explore Photos';
+document.getElementById('galleryTitle').innerText=sinhala?'ඡායාරූප එකතුව':'PHOTO COLLECTION';
+document.getElementById('aboutText').innerText=sinhala?'ඡායාරූප තුළින් සුන්දර මතකයන් රැස් කරමු':'Capturing beautiful moments through photography.';
+document.getElementById('buy1').innerText=sinhala?'මිලදී ගන්න':'Buy Photo';
+document.getElementById('buy2').innerText=sinhala?'මිලදී ගන්න':'Buy Photo';
+document.getElementById('buy3').innerText=sinhala?'මිලදී ගන්න':'Buy Photo';
+}
+
+function buy(){
+alert(sinhala?'මිලදී ගැනීමේ පහසුකම ඉක්මනින් සකස් කරනු ලැබේ.':'Online purchasing will be available soon.');
+}
 </script>
 </body>
 </html>
